@@ -140,7 +140,8 @@ rag-agent ask "How is the RBM frequency related to nanotube diameter?"
 
 Expected: a short answer citing a PDF file name from the corpus, and `[tools: search_papers]` on stderr.
 
-**Claude Desktop** (`claude_desktop_config.json`, stdio; provided, not yet tried end to end):
+**Claude Desktop** (`claude_desktop_config.json`, stdio; checked end to end on Windows, Dec 2026). On Windows,
+`command` points to `.venv\Scripts\rag-mcp.exe`:
 
 ```json
 {
@@ -152,6 +153,10 @@ Expected: a short answer citing a PDF file name from the corpus, and `[tools: se
   }
 }
 ```
+
+![Claude Desktop calling the server's search_papers and list_papers tools and answering with document citations](docs/claude_desktop_demo.png)
+*Claude Desktop as the MCP client: the tool calls with their arguments, then an answer citing file names from the corpus
+(including the duplicated Jorio paper, reported via `also_in`).*
 
 **Streamable HTTP:** `RAG_MCP_HTTP_TOKEN=<32+ random characters> rag-mcp --transport http` serves
 `http://127.0.0.1:8765/mcp`; or both containers with `docker compose -f docker-compose.backend.yml --profile http up --build`.
@@ -196,7 +201,8 @@ OpenAI key passed to the server, held-out result overwritable, ...) and requires
 - Answer quality and faithfulness (the RAG project's RAGAs evaluation covers retrieval and generation).
 - The agent's behaviour with a real model (measured by the evaluation above, not asserted in CI).
 - Load, concurrency, and budgets shared across several server processes (budgets are per process, in memory).
-- The MCP OAuth authorization flow; Claude Desktop (configuration provided, not yet tried end to end).
+- The MCP OAuth authorization flow.
+- Claude Desktop beyond one manual end-to-end session on Windows (not automated).
 
 Run locally: `pytest -q` - lint: `ruff check .` - audit: `pip-audit` - mutation check: `python scripts/mutation_check.py`.
 
